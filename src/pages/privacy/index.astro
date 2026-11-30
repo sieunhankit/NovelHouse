@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { ADS_CONFIG } from '@config/ads';
+import { SITE_CONFIG } from '@config/site';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Privacy Policy', href: '/privacy/' },
+];
+---
+
+<BaseLayout
+  title="Privacy Policy"
+  description={`Privacy policy and local browser storage disclosure for ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/privacy/"
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="container-editorial py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-4 pb-5 border-b border-[var(--border)]">
+      <h1 class="font-editorial text-3xl font-semibold text-[var(--text)]">Privacy Policy</h1>
+      <p class="mt-1 text-xs text-[var(--text-muted)]">
+        Applies to visitors in the United States, the European Economic Area, the United Kingdom, and worldwide.
+      </p>
+    </header>
+
+    <div class="mt-6 editorial-prose">
+      <h2>1. Minimal Data Architecture</h2>
+      <p>
+        {SITE_CONFIG.brandName} is built as a static website with no user accounts, no login
+        system, and no application database. We do not collect names, email addresses, or personal
+        profiles during normal reading.
+      </p>
+
+      <h2>2. Browser Local Storage</h2>
+      <p>
+        To provide reading convenience without user accounts, {SITE_CONFIG.brandName} stores the
+        following preferences strictly on your own device via <code>localStorage</code>:
+      </p>
+      <ul>
+        <li>Site theme preference (light or dark mode).</li>
+        <li>Chapter reader display preferences (font size, typeface, line spacing, column width, theme).</li>
+        <li>Your bookmarked novels and recent chapter reading positions.</li>
+        <li>Catalog layout preference (grid or list view).</li>
+      </ul>
+      <p>
+        This information remains solely in your browser and can be cleared at any time from your
+        browser settings or on the <a href="/library/">Reading Library</a> page.
+      </p>
+
+      <h2>3. Display Advertising &amp; Regional Consent</h2>
+      <p>
+        Current advertising status on this deployment:{' '}
+        <strong>{ADS_CONFIG.enabled ? 'Enabled' : 'Disabled'}</strong>.
+      </p>
+      <p>
+        When display advertising (such as Google AdSense) is enabled in production, third-party
+        advertising partners may use cookies or similar identifiers subject to applicable law. For
+        visitors in the European Economic Area (EEA), the United Kingdom, and Switzerland,
+        personalized advertising requires prior consent through a Google-certified Consent
+        Management Platform (CMP) implementing IAB TCF standards.
+      </p>
+
+      <h2>4. Hosting Infrastructure Logs</h2>
+      <p>
+        Standard static hosting providers (such as Vercel or Cloudflare Pages) may process basic
+        connection metadata (such as IP address and requested URL) strictly to deliver static
+        files, prevent abuse, and maintain network reliability.
+      </p>
+
+      <h2>5. Contact &amp; Data Rights</h2>
+      <p>
+        If you contact us by email, we use your message solely to respond to your inquiry. To
+        request deletion of correspondence or ask privacy questions under GDPR, UK GDPR, or US
+        state privacy laws, write to{' '}
+        <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

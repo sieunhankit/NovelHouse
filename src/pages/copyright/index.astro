@@ -1,0 +1,67 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '@config/site';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Copyright & Takedown', href: '/copyright/' },
+];
+---
+
+<BaseLayout
+  title="Copyright & Takedown Policy"
+  description={`Copyright clearance standards and DMCA/EU takedown procedure for ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/copyright/"
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="container-editorial py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-4 pb-5 border-b border-[var(--border)]">
+      <h1 class="font-editorial text-3xl font-semibold text-[var(--text)]">
+        Copyright &amp; Takedown Policy
+      </h1>
+    </header>
+
+    <div class="mt-6 editorial-prose">
+      <h2>1. Our Publication Standards</h2>
+      <p>
+        {SITE_CONFIG.brandName} only publishes works that fall into one of three verified
+        categories:
+      </p>
+      <ul>
+        <li>Original or AI-assisted original fiction authored or commissioned for this platform.</li>
+        <li>
+          Public-domain literature whose specific edition, translation, and illustrations have been
+          verified as out of copyright in our target territories (United States and European Union).
+        </li>
+        <li>Third-party works explicitly licensed for commercial web redistribution.</li>
+      </ul>
+      <p>
+        We do not scrape unauthorized web novels, fan translations, or third-party platforms.
+        Public-domain status is never assumed to be identical worldwide; each classic edition
+        explicitly records its source edition and verified territories.
+      </p>
+
+      <h2>2. Submitting a Copyright or Attribution Notice</h2>
+      <p>
+        If you believe any material published on {SITE_CONFIG.brandName} infringes your copyright
+        or lacks proper attribution, please email{' '}
+        <a href={`mailto:${SITE_CONFIG.copyrightEmail}`}>{SITE_CONFIG.copyrightEmail}</a> with:
+      </p>
+      <ul>
+        <li>Your full name, role, and contact information.</li>
+        <li>Identification of the copyrighted work claimed to have been infringed.</li>
+        <li>The exact URL(s) on {SITE_CONFIG.brandName} where the material appears.</li>
+        <li>A good-faith statement that the disputed use is not authorized by the rights holder or the law.</li>
+        <li>Your physical or electronic signature.</li>
+      </ul>
+      <p>
+        Valid notices are reviewed promptly, and disputed works are removed or corrected in our
+        next static rebuild without delay.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

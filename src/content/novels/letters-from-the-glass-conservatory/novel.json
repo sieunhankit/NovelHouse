@@ -1,0 +1,37 @@
+{
+  "slug": "letters-from-the-glass-conservatory",
+  "title": "Letters from the Glass Conservatory",
+  "author": "Hannah Aldridge",
+  "description": "Two rival botanists assigned to catalogue an overgrown winter palace exchange increasingly candid margin notes inside the herbarium folios—unaware that the conservatory was designed to keep one of their families out.",
+  "cover": "/covers/letters-from-the-glass-conservatory.webp",
+  "genres": [
+    "Romance",
+    "Fantasy"
+  ],
+  "tags": [
+    "Epistolary",
+    "Rivals to Allies",
+    "Botany",
+    "Winter Setting",
+    "Slow Burn"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample work created for Novelhouse platform verification.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": false,
+  "editorialDisclosure": "Development sample romance/fantasy serial created for testing genre filtering and typography. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-10-01T10:00:00Z",
+  "updatedAt": "2026-11-25T11:00:00Z"
+}

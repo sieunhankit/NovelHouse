@@ -1,0 +1,71 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '@config/site';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Editorial Policy', href: '/editorial-policy/' },
+];
+---
+
+<BaseLayout
+  title="Editorial & AI Disclosure Policy"
+  description={`Editorial standards, AI-assisted fiction disclosure, and classic literature curation rules at ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/editorial-policy/"
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="container-editorial py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-4 pb-5 border-b border-[var(--border)]">
+      <h1 class="font-editorial text-3xl font-semibold text-[var(--text)]">
+        Editorial &amp; AI Disclosure Policy
+      </h1>
+    </header>
+
+    <div class="mt-6 editorial-prose">
+      <h2>1. Clear Source Labeling</h2>
+      <p>
+        Every novel page on {SITE_CONFIG.brandName} displays its exact provenance:
+      </p>
+      <ul>
+        <li><strong>Original Fiction:</strong> Human-authored original works.</li>
+        <li>
+          <strong>AI-Assisted Original:</strong> Original stories developed with the assistance of
+          AI writing tools and subjected to editorial review prior to publication.
+        </li>
+        <li>
+          <strong>Public Domain Classic:</strong> Verified public-domain editions enhanced with
+          original editorial notes, context, and glossaries.
+        </li>
+        <li>
+          <strong>Licensed Edition:</strong> Works redistributed under an explicit commercial
+          license with translator and rights-holder attribution.
+        </li>
+      </ul>
+
+      <h2>2. Quality Standards for AI-Assisted Works</h2>
+      <p>
+        {SITE_CONFIG.brandName} does not bulk-publish unreviewed AI output. AI-assisted chapters
+        must pass continuity, clarity, and prose-quality review before publication, and no live AI
+        generation takes place on the website itself.
+      </p>
+
+      <h2>3. Curated Selections</h2>
+      <p>
+        Titles featured on the homepage under &ldquo;Editors&rsquo; Selections&rdquo; are manually
+        curated by editorial metadata. {SITE_CONFIG.brandName} does not display fabricated reader
+        counts, synthetic star ratings, or artificial trending scores.
+      </p>
+
+      <h2>4. Classic Editions &amp; Value-Added Apparatus</h2>
+      <p>
+        Public-domain releases are formatted for comfortable modern reading and paired with
+        original introductions, historical notes, character guides, and glossaries where helpful
+        to contemporary readers.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

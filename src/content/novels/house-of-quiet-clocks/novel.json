@@ -1,0 +1,35 @@
+{
+  "slug": "house-of-quiet-clocks",
+  "title": "House of Quiet Clocks",
+  "author": "Arthur Pendelton",
+  "description": "Development catalog entry for \"House of Quiet Clocks\" by Arthur Pendelton. A mystery / horror serial included to verify multi-page static pagination (24 novels per page), taxonomy archives, and Pagefind faceted search.",
+  "cover": "/covers/house-of-quiet-clocks.webp",
+  "genres": [
+    "Mystery",
+    "Horror"
+  ],
+  "tags": [
+    "Manor",
+    "Watchmaker",
+    "Atmospheric"
+  ],
+  "language": "en",
+  "status": "completed",
+  "sourceType": "ai-assisted-original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample catalog entry created for Novelhouse pagination and search testing.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": true,
+  "editorialDisclosure": "Development sample catalog entry created to exercise 24-per-page static pagination and category filters. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-04T10:00:00.000Z",
+  "updatedAt": "2026-11-08T12:00:00.000Z"
+}

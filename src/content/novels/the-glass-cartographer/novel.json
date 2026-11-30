@@ -1,0 +1,39 @@
+{
+  "slug": "the-glass-cartographer",
+  "title": "The Glass Cartographer",
+  "author": "Maren Lindqvist",
+  "description": "In a drowned coastal empire where sea charts must be etched onto annealed glass before the tide erases the islands, apprentice surveyor Tomas Vermeer discovers a reef that moves against the currents—and leaves behind fragments of a forgotten fourth meridian.",
+  "cover": "/covers/the-glass-cartographer.webp",
+  "genres": [
+    "Fantasy",
+    "Progression Fantasy"
+  ],
+  "tags": [
+    "Cartography",
+    "Maritime",
+    "Slow Burn",
+    "Craft Magic",
+    "Coastal Empire"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "ai-assisted-original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample work created for Novelhouse platform verification.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": true,
+  "editorialDisclosure": "Development sample fiction generated with AI assistance to verify Novelhouse layout, pagination, and reader workflows. Excluded from production search indexing.",
+  "contentWarnings": [
+    "Mild peril at sea"
+  ],
+  "featured": true,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-01T10:00:00Z",
+  "updatedAt": "2026-11-28T16:00:00Z"
+}

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getAllTags, type TaxonomyItem } from '@lib/catalog';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const tags = await getAllTags();
+  return tags.map((tag) => ({
+    params: { slug: tag.slug },
+    props: { tag },
+  }));
+}
+
+const { tag } = Astro.props as { tag: TaxonomyItem };
+const canonicalPath = `/tag/${tag.slug}/`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Tags', href: '/tags/' },
+  { name: `#${tag.name}`, href: canonicalPath },
+];
+const hasDemoOnly = tag.novels.length > 0 && tag.novels.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title={`Tag: #${tag.name}`}
+  description={`Novels tagged with ${tag.name} on ${SITE_CONFIG.brandName}.`}
+  canonicalPath={canonicalPath}
+  noindex={hasDemoOnly || tag.novels.length < 2}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <NovelCatalogView
+    title={`#${tag.name}`}
+    subtitle={`Works tagged with "${tag.name}".`}
+    novels={tag.novels}
+    totalCount={tag.count}
+    activeCategory="tag"
+  />
+</BaseLayout>

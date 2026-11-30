@@ -1,0 +1,46 @@
+---
+import { ADS_CONFIG, isAdPlacementActive, type AdPlacement } from '@config/ads';
+
+export interface Props {
+  placement: AdPlacement;
+  class?: string;
+}
+
+const { placement, class: className = '' } = Astro.props;
+const active = isAdPlacementActive(placement);
+const slotConfig = ADS_CONFIG.slots[placement];
+---
+
+{
+  active && (
+    <aside
+      aria-label={slotConfig.label}
+      class:list={[
+        'my-8 border-y border-[var(--border)] py-4 text-center',
+        className,
+      ]}
+      style={`min-height: ${slotConfig.minHeightPx}px;`}
+      data-ad-placement={placement}
+      data-consent-required={ADS_CONFIG.consentRequired ? 'true' : 'false'}
+    >
+      <p class="mb-2 text-[10px] uppercase tracking-widest text-[var(--text-muted)]">
+        {slotConfig.label}
+      </p>
+      <ins
+        class="adsbygoogle"
+        style={`display:block; min-height:${slotConfig.minHeightPx}px;`}
+        data-ad-client={ADS_CONFIG.publisherId}
+        data-ad-slot={slotConfig.id}
+        data-ad-format={slotConfig.format}
+        data-full-width-responsive="true"
+      />
+      <script is:inline>
+        (function () {
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+          } catch (e) {}
+        })();
+      </script>
+    </aside>
+  )
+}

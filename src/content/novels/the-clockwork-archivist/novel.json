@@ -1,0 +1,39 @@
+{
+  "slug": "the-clockwork-archivist",
+  "title": "The Clockwork Archivist",
+  "author": "Kenji Takahashi",
+  "description": "Transported into a brass-and-vellum bureaucracy suspended above a cloud sea, museum conservator Ren Sato must restore damaged treaties before their magical clauses expire and sink the floating provinces.",
+  "cover": "/covers/the-clockwork-archivist.webp",
+  "genres": [
+    "Isekai",
+    "Fantasy"
+  ],
+  "tags": [
+    "Portal Fantasy",
+    "Steampunk",
+    "Archives",
+    "Diplomacy",
+    "Worldbuilding"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "licensed",
+  "edition": "Development Licensed Sample Edition",
+  "translator": "Claire Beaumont",
+  "license": "Development Sample — Simulated Licensed Metadata (Demo Placeholder)",
+  "attribution": "Development sample work demonstrating translator credit and licensed-edition fields. Not a real third-party license.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": false,
+  "editorialDisclosure": "Development demonstration entry for verifying licensed-work attribution, translator display, and Isekai taxonomy. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-20T10:00:00Z",
+  "updatedAt": "2026-11-26T18:00:00Z"
+}

@@ -1,0 +1,80 @@
+{
+  "slug": "the-yellow-wallpaper",
+  "title": "The Yellow Wallpaper (Annotated Sample)",
+  "author": "Charlotte Perkins Gilman",
+  "description": "First published in January 1892, this landmark work of American psychological Gothic fiction traces a woman confined to an upstairs nursery for a prescribed \"rest cure,\" told through secret journal entries. This development sample demonstrates Novelhouse's annotated public-domain editorial apparatus.",
+  "cover": "/covers/the-yellow-wallpaper.webp",
+  "genres": [
+    "Horror",
+    "Classic Literature"
+  ],
+  "tags": [
+    "Public Domain",
+    "Psychological",
+    "Gothic",
+    "Annotated Edition",
+    "19th Century"
+  ],
+  "language": "en",
+  "status": "completed",
+  "sourceType": "public-domain",
+  "sourceUrl": "https://www.gutenberg.org/ebooks/1952",
+  "originalPublicationYear": 1892,
+  "edition": "Novelhouse Development Annotated Sample (1892 New England Magazine text structure)",
+  "license": "Public Domain in the United States (first published 1892; EU life+70 expired 2006)",
+  "attribution": "Original work by Charlotte Perkins Gilman (1860–1935). Development excerpt & editorial notes prepared for testing classic-edition presentation.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": false,
+  "editorialDisclosure": "Development sample classic edition with original editorial introduction, historical context, character guide, and glossary. Excluded from production search indexing until full proofread edition is published.",
+  "contentWarnings": [
+    "Psychological distress",
+    "Historical medical confinement"
+  ],
+  "featured": true,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-08-01T10:00:00Z",
+  "updatedAt": "2026-11-18T09:00:00Z",
+  "editorialAdditions": {
+    "introduction": "Charlotte Perkins Gilman wrote \"The Yellow Wallpaper\" in 1890 following her own harrowing encounter with the late-nineteenth-century \"rest cure.\" Rather than relying on external ghosts, the narrative builds its tension from domestic isolation, curtailed creative agency, and the narrator's obsessive study of a patterned room.",
+    "historicalContext": "Published in The New England Magazine in January 1892, the story directly challenged the medical orthodoxy championed by neurologist Silas Weir Mitchell, who prescribed complete bed rest and intellectual deprivation for women diagnosed with \"nervous prostration.\"",
+    "characterGuide": [
+      {
+        "name": "The Narrator",
+        "role": "Protagonist & Diarist",
+        "description": "An imaginative writer forbidden from working while recovering at a rented summer estate; she records her thoughts secretly in journal entries."
+      },
+      {
+        "name": "John",
+        "role": "Physician & Husband",
+        "description": "A practical, dismissive doctor whose paternalistic certainty blinds him to the deteriorating effect of isolation on his wife."
+      },
+      {
+        "name": "Jennie",
+        "role": "Housekeeper & Sister-in-Law",
+        "description": "John's sister, who manages the household and reinforces the domestic expectations surrounding the narrator."
+      }
+    ],
+    "readingGuide": "Notice how the narrator's sentences gradually shorten across the entries, mirroring the narrowing of her physical world to the room's repeating visual geometry.",
+    "editionNotes": "This development sample uses concise representative public-domain passages paired with original editorial commentary to verify classic-edition metadata, territory records, and reading apparatus.",
+    "glossary": [
+      {
+        "term": "Rest cure",
+        "definition": "A late-19th-century medical regimen mandating isolation, bed rest, and abstention from reading or writing."
+      },
+      {
+        "term": "Piazza",
+        "definition": "In 19th-century American English, a covered veranda or porch attached to a country house."
+      },
+      {
+        "term": "Romanesque",
+        "definition": "Architectural style characterized by heavy proportions and semi-circular arches, referenced in the narrator's aesthetic critique of the wallpaper."
+      }
+    ]
+  }
+}

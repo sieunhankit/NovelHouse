@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '@config/site';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Reading Library', href: '/library/' },
+];
+---
+
+<BaseLayout
+  title="Reading Library"
+  description={`Your local bookmarks and reading history on ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/library/"
+  noindex={true}
+>
+  <section class="container-editorial py-8 space-y-10">
+    <div>
+      <Breadcrumbs items={breadcrumbs} />
+      <header class="mt-4 pb-5 border-b border-[var(--border)]">
+        <h1 class="font-editorial text-3xl font-semibold text-[var(--text)]">
+          Personal Reading Library
+        </h1>
+        <p class="mt-1.5 text-sm text-[var(--text-muted)] max-w-2xl">
+          Your bookmarks and chapter reading progress are stored privately in this browser&rsquo;s local storage. No account is required and nothing is transmitted to a server.
+        </p>
+      </header>
+    </div>
+
+    <!-- Bookmarks -->
+    <section aria-labelledby="heading-bookmarks">
+      <div class="section-header">
+        <h2 id="heading-bookmarks" class="section-title">Bookmarked Novels</h2>
+        <a href="/novels/" class="section-link">Browse catalog &rarr;</a>
+      </div>
+      <div data-library-bookmarks>
+        <p class="text-sm text-[var(--text-muted)]">Loading bookmarks…</p>
+      </div>
+    </section>
+
+    <!-- Reading History -->
+    <section aria-labelledby="heading-history">
+      <div class="section-header">
+        <h2 id="heading-history" class="section-title">Reading History</h2>
+        <button
+          type="button"
+          data-clear-history
+          class="hidden text-xs text-[var(--text-muted)] underline hover:text-[var(--text)] cursor-pointer"
+        >
+          Clear history
+        </button>
+      </div>
+      <div data-library-history>
+        <p class="text-sm text-[var(--text-muted)]">Loading reading history…</p>
+      </div>
+    </section>
+
+    <noscript>
+      <div class="border border-[var(--border)] bg-[var(--surface)] p-5 text-sm text-[var(--text-muted)]">
+        Personal bookmarks and reading history use browser <code>localStorage</code> and require JavaScript to display.
+      </div>
+    </noscript>
+  </section>
+
+  <script>
+    import '../../lib/client/library';
+  </script>
+</BaseLayout>

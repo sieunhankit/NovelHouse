@@ -1,0 +1,74 @@
+---
+import type { PaginationWindow } from '@lib/pagination';
+
+export interface Props {
+  pagination: PaginationWindow;
+  ariaLabel?: string;
+}
+
+const { pagination, ariaLabel = 'Pagination' } = Astro.props;
+---
+
+{
+  pagination.totalPages > 1 && (
+    <nav
+      aria-label={ariaLabel}
+      class="mt-10 pt-6 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-sm"
+    >
+      <div>
+        {pagination.prevUrl ? (
+          <a href={pagination.prevUrl} rel="prev" class="btn">
+            &larr; Previous
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            class="btn opacity-40 pointer-events-none select-none"
+          >
+            &larr; Previous
+          </span>
+        )}
+      </div>
+
+      <ol class="flex flex-wrap items-center gap-1.5">
+        {pagination.pages.map((item) =>
+          'ellipsis' in item ? (
+            <li aria-hidden="true" class="px-2 text-[var(--text-muted)]">
+              &hellip;
+            </li>
+          ) : (
+            <li>
+              <a
+                href={item.url}
+                aria-current={item.current ? 'page' : undefined}
+                class:list={[
+                  'inline-flex items-center justify-center min-w-[2.25rem] min-h-[2.25rem] px-2.5 rounded-[var(--radius-md)] border text-xs no-underline',
+                  item.current
+                    ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)] font-semibold'
+                    : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]',
+                ]}
+              >
+                {item.number}
+              </a>
+            </li>
+          ),
+        )}
+      </ol>
+
+      <div>
+        {pagination.nextUrl ? (
+          <a href={pagination.nextUrl} rel="next" class="btn">
+            Next &rarr;
+          </a>
+        ) : (
+          <span
+            aria-disabled="true"
+            class="btn opacity-40 pointer-events-none select-none"
+          >
+            Next &rarr;
+          </span>
+        )}
+      </div>
+    </nav>
+  )
+}

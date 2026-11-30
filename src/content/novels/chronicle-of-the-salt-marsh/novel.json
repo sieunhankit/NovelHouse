@@ -1,0 +1,35 @@
+{
+  "slug": "chronicle-of-the-salt-marsh",
+  "title": "Chronicle of the Salt Marsh",
+  "author": "Grace Holloway",
+  "description": "Development catalog entry for \"Chronicle of the Salt Marsh\" by Grace Holloway. A fantasy / horror serial included to verify multi-page static pagination (24 novels per page), taxonomy archives, and Pagefind faceted search.",
+  "cover": "/covers/chronicle-of-the-salt-marsh.webp",
+  "genres": [
+    "Fantasy",
+    "Horror"
+  ],
+  "tags": [
+    "Marshland",
+    "Folklore",
+    "Survival"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "ai-assisted-original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample catalog entry created for Novelhouse pagination and search testing.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": true,
+  "editorialDisclosure": "Development sample catalog entry created to exercise 24-per-page static pagination and category filters. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-17T10:00:00.000Z",
+  "updatedAt": "2026-11-21T12:00:00.000Z"
+}

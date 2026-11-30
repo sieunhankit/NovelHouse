@@ -1,0 +1,55 @@
+{
+  "slug": "the-gift-of-the-magi",
+  "title": "The Gift of the Magi (Annotated Sample)",
+  "author": "O. Henry",
+  "description": "Set in a modest New York flat on Christmas Eve, O. Henry's 1905 short classic follows Della and Jim as each quietly sacrifices their most prized possession to buy a gift for the other. Prepared as a development sample of Novelhouse's classic short-edition format.",
+  "cover": "/covers/the-gift-of-the-magi.webp",
+  "genres": [
+    "Romance",
+    "Classic Literature"
+  ],
+  "tags": [
+    "Public Domain",
+    "Short Classic",
+    "New York",
+    "Annotated Edition",
+    "20th Century"
+  ],
+  "language": "en",
+  "status": "completed",
+  "sourceType": "public-domain",
+  "sourceUrl": "https://www.gutenberg.org/ebooks/7256",
+  "originalPublicationYear": 1905,
+  "edition": "Novelhouse Development Annotated Sample (1905 text structure)",
+  "license": "Public Domain in the United States and European Union (author died 1910)",
+  "attribution": "Original work by O. Henry (William Sydney Porter, 1862–1910). Development sample with original editorial notes.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": false,
+  "editorialDisclosure": "Development sample public-domain edition demonstrating editorial notes and classic-literature categorization. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-08-05T10:00:00Z",
+  "updatedAt": "2026-11-12T09:00:00Z",
+  "editorialAdditions": {
+    "introduction": "First printed in the New York Sunday World in December 1905, \"The Gift of the Magi\" endures for its warm conversational voice and its gentle inversion of material poverty into emotional generosity.",
+    "historicalContext": "In 1905 Manhattan, an eight-dollar-a-week furnished flat represented tight working-class budgeting, making Della's saved $1.87 a concrete measure of months of careful haggling.",
+    "editionNotes": "Development sample classic layout verifying multi-part short-fiction presentation and public-domain metadata.",
+    "glossary": [
+      {
+        "term": "Fob chain",
+        "definition": "A short decorative chain attached to a pocket watch so it can be drawn securely from a waistcoat pocket."
+      },
+      {
+        "term": "Pier-glass",
+        "definition": "A tall, narrow wall mirror fitted in the vertical space between two windows."
+      }
+    ]
+  }
+}

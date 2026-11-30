@@ -1,0 +1,66 @@
+---
+import { SOURCE_TYPE_LABELS, STATUS_LABELS } from '@config/site';
+import { formatShortDate, type NovelWithStats } from '@lib/catalog';
+
+export interface Props {
+  novel: NovelWithStats;
+  eagerImage?: boolean;
+  showSynopsisInList?: boolean;
+}
+
+const { novel, eagerImage = false, showSynopsisInList = true } = Astro.props;
+const { data } = novel;
+const href = `/novel/${data.slug}/`;
+const sourceLabel = SOURCE_TYPE_LABELS[data.sourceType];
+const statusLabel = STATUS_LABELS[data.status];
+---
+
+<article class="novel-card flex flex-col">
+  <a href={href} class="cover-frame group" aria-label={`Read ${data.title}`}>
+    <img
+      src={data.cover}
+      alt={`Cover for ${data.title} by ${data.author}`}
+      width="480"
+      height="720"
+      loading={eagerImage ? 'eager' : 'lazy'}
+      decoding="async"
+    />
+  </a>
+
+  <div class="mt-2.5 flex flex-col flex-1 min-w-0">
+    <h3 class="font-editorial text-[0.98rem] font-semibold leading-snug text-[var(--text)]">
+      <a href={href} class="no-underline hover:text-[var(--accent)] hover:underline">
+        {data.title}
+      </a>
+    </h3>
+
+    <p class="mt-0.5 text-xs text-[var(--text-muted)] truncate">
+      {data.author}
+    </p>
+
+    <div class="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] text-[var(--text-muted)]">
+      <span>{data.genres[0]}</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>{statusLabel}</span>
+      <span aria-hidden="true">&middot;</span>
+      <span>{novel.chapterCount} {novel.chapterCount === 1 ? 'ch.' : 'chs.'}</span>
+    </div>
+
+    {
+      showSynopsisInList && (
+        <div class="novel-item-list-only mt-2">
+          <p class="text-sm text-[var(--text-muted)] line-clamp-2 leading-relaxed">
+            {data.description}
+          </p>
+          <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+            <span class="meta-pill">{sourceLabel}</span>
+            {data.genres.slice(1).map((g) => (
+              <span class="meta-pill">{g}</span>
+            ))}
+            <span>Updated {formatShortDate(novel.effectiveUpdatedAt)}</span>
+          </div>
+        </div>
+      )
+    }
+  </div>
+</article>

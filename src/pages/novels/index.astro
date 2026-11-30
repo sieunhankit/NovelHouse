@@ -1,0 +1,41 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getAllGenres, getPublishedCatalog } from '@lib/catalog';
+import { buildPaginationUrls, paginateArray } from '@lib/pagination';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const [catalog, genres] = await Promise.all([getPublishedCatalog(), getAllGenres()]);
+const pageData = paginateArray(catalog, SITE_CONFIG.pagination.novelsPerPage, 1);
+
+const pagination = buildPaginationUrls(1, pageData.totalPages, (p) =>
+  p === 1 ? '/novels/' : `/novels/page/${p}/`,
+);
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Novels', href: '/novels/' },
+];
+const hasDemoOnly = catalog.length > 0 && catalog.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title="Browse Novels"
+  description={`Explore all ${catalog.length} web novels, serialized fiction, and classic literature editions on ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/novels/"
+  noindex={hasDemoOnly}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <NovelCatalogView
+    title="All Novels"
+    subtitle="Ordered by most recently updated. Switch between grid and list layouts or explore by genre and source."
+    novels={pageData.items}
+    totalCount={pageData.totalItems}
+    pagination={pagination}
+    genres={genres}
+    activeCategory="all"
+    activeSort="updated"
+    showListingAd={true}
+  />
+</BaseLayout>

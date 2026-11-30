@@ -1,0 +1,69 @@
+---
+import { FOOTER_DISCOVERY_LINKS, FOOTER_LEGAL_LINKS, SITE_CONFIG } from '@config/site';
+
+const year = new Date().getUTCFullYear();
+---
+
+<footer class="mt-16 border-t border-[var(--border)] bg-[var(--surface-subtle)] text-sm text-[var(--text-muted)]">
+  <div class="container-editorial py-10">
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <a
+          href="/"
+          class="font-editorial text-lg font-semibold text-[var(--text)] no-underline"
+        >
+          {SITE_CONFIG.brandName}
+        </a>
+        <p class="mt-2 max-w-sm text-xs leading-relaxed text-[var(--text-muted)]">
+          {SITE_CONFIG.tagline}
+        </p>
+        <p class="mt-3 text-xs text-[var(--text-muted)]">
+          Built as a static digital library — no accounts, no tracking pixels, and local browser-only reading shelves.
+        </p>
+      </div>
+
+      <div class="md:col-span-4">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
+          Catalog
+        </h2>
+        <ul class="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 text-xs">
+          {
+            FOOTER_DISCOVERY_LINKS.map((link) => (
+              <li>
+                <a href={link.href} class="no-underline hover:underline">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div class="md:col-span-3">
+        <h2 class="font-sans text-xs font-semibold uppercase tracking-wider text-[var(--text)]">
+          Information
+        </h2>
+        <ul class="mt-3 flex flex-col gap-2 text-xs">
+          {
+            FOOTER_LEGAL_LINKS.map((link) => (
+              <li>
+                <a href={link.href} class="no-underline hover:underline">
+                  {link.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+
+    <div class="mt-8 pt-6 border-t border-[var(--border)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-xs">
+      <p>
+        &copy; {year} {SITE_CONFIG.brandName}. Original editions remain the property of their respective authors; public-domain works are marked per territory.
+      </p>
+      <p>
+        <a href="/sitemap.xml" class="no-underline hover:underline">Sitemap</a>
+      </p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '@config/site';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Contact', href: '/contact/' },
+];
+---
+
+<BaseLayout
+  title="Contact"
+  description={`Contact the ${SITE_CONFIG.brandName} editorial and rights teams.`}
+  canonicalPath="/contact/"
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="container-editorial py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-4 pb-5 border-b border-[var(--border)]">
+      <h1 class="font-editorial text-3xl font-semibold text-[var(--text)]">Contact</h1>
+    </header>
+
+    <div class="mt-6 editorial-prose">
+      <p>
+        Because {SITE_CONFIG.brandName} operates as a static publishing platform without backend
+        form handlers, inquiries are handled directly by email.
+      </p>
+
+      <h2>Editorial &amp; Reader Inquiries</h2>
+      <p>
+        For errata, accessibility reports, licensing inquiries, or general questions:{' '}
+        <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>
+      </p>
+
+      <h2>Copyright, Attribution &amp; Takedown Notices</h2>
+      <p>
+        For copyright inquiries, territory questions, or takedown requests, please review our{' '}
+        <a href="/copyright/">Copyright &amp; Takedown Policy</a> and contact:{' '}
+        <a href={`mailto:${SITE_CONFIG.copyrightEmail}`}>{SITE_CONFIG.copyrightEmail}</a>
+      </p>
+
+      <p class="text-xs text-[var(--text-muted)]">
+        Note: Replace the placeholder contact addresses in <code>src/config/site.ts</code> before
+        production launch.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

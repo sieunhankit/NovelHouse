@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getAllGenres, type TaxonomyItem } from '@lib/catalog';
+import { buildPaginationUrls, paginateArray } from '@lib/pagination';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const genres = await getAllGenres();
+  return genres.map((genre) => ({
+    params: { slug: genre.slug },
+    props: { genre },
+  }));
+}
+
+const { genre } = Astro.props as { genre: TaxonomyItem };
+const allGenres = await getAllGenres();
+const pageData = paginateArray(genre.novels, SITE_CONFIG.pagination.novelsPerPage, 1);
+
+const pagination = buildPaginationUrls(1, pageData.totalPages, (p) =>
+  p === 1 ? `/genre/${genre.slug}/` : `/genre/${genre.slug}/page/${p}/`,
+);
+
+const canonicalPath = `/genre/${genre.slug}/`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Genres', href: '/genres/' },
+  { name: genre.name, href: canonicalPath },
+];
+const hasDemoOnly = genre.novels.length > 0 && genre.novels.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title={`${genre.name} Novels`}
+  description={`Read ${genre.count} ${genre.name.toLowerCase()} titles on ${SITE_CONFIG.brandName}.`}
+  canonicalPath={canonicalPath}
+  noindex={hasDemoOnly || genre.novels.length === 0}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <NovelCatalogView
+    title={`${genre.name} Novels`}
+    subtitle={`All published ${genre.name.toLowerCase()} works currently in the catalog.`}
+    novels={pageData.items}
+    totalCount={pageData.totalItems}
+    pagination={pagination}
+    genres={allGenres}
+    activeCategory="genre"
+    showListingAd={true}
+  />
+</BaseLayout>

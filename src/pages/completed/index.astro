@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getAllGenres, getPublishedCatalog } from '@lib/catalog';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const [catalog, genres] = await Promise.all([getPublishedCatalog(), getAllGenres()]);
+const completed = catalog.filter((n) => n.data.status === 'completed');
+const hasDemoOnly = completed.length > 0 && completed.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title="Completed Novels"
+  description={`Finished web novels and complete classic editions ready to read from start to finish on ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/completed/"
+  noindex={hasDemoOnly}
+  structuredData={buildBreadcrumbJsonLd([
+    { name: 'Home', href: '/' },
+    { name: 'Completed', href: '/completed/' },
+  ])}
+>
+  <NovelCatalogView
+    title="Completed Works"
+    subtitle="Finished serials and complete editions ready to read from opening chapter to conclusion."
+    novels={completed}
+    totalCount={completed.length}
+    genres={genres}
+    activeCategory="completed"
+  />
+</BaseLayout>

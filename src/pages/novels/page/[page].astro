@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getAllGenres, getPublishedCatalog } from '@lib/catalog';
+import { buildPaginationUrls, paginateArray } from '@lib/pagination';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const catalog = await getPublishedCatalog();
+  const totalPages = Math.max(
+    1,
+    Math.ceil(catalog.length / SITE_CONFIG.pagination.novelsPerPage),
+  );
+  const paths = [];
+  for (let page = 1; page <= totalPages; page++) {
+    paths.push({
+      params: { page: String(page) },
+      props: { pageNumber: page, totalPages },
+    });
+  }
+  return paths;
+}
+
+const { pageNumber, totalPages } = Astro.props;
+const [catalog, genres] = await Promise.all([getPublishedCatalog(), getAllGenres()]);
+const pageData = paginateArray(catalog, SITE_CONFIG.pagination.novelsPerPage, pageNumber);
+
+const pagination = buildPaginationUrls(pageNumber, totalPages, (p) =>
+  p === 1 ? '/novels/' : `/novels/page/${p}/`,
+);
+
+const canonicalPath = pageNumber === 1 ? '/novels/' : `/novels/page/${pageNumber}/`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Novels', href: '/novels/' },
+  ...(pageNumber > 1 ? [{ name: `Page ${pageNumber}`, href: canonicalPath }] : []),
+];
+const hasDemoOnly = catalog.length > 0 && catalog.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title={pageNumber === 1 ? 'Browse Novels' : `Browse Novels — Page ${pageNumber}`}
+  description={`Page ${pageNumber} of ${totalPages} in the ${SITE_CONFIG.brandName} web novel catalog.`}
+  canonicalPath={canonicalPath}
+  noindex={hasDemoOnly || pageNumber === 1}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <NovelCatalogView
+    title={pageNumber === 1 ? 'All Novels' : `All Novels — Page ${pageNumber}`}
+    subtitle={`Showing page ${pageNumber} of ${totalPages} across ${pageData.totalItems} titles.`}
+    novels={pageData.items}
+    totalCount={pageData.totalItems}
+    pagination={pagination}
+    genres={genres}
+    activeCategory="all"
+    activeSort="updated"
+  />
+</BaseLayout>

@@ -1,0 +1,39 @@
+{
+  "slug": "ledger-of-iron-and-ash",
+  "title": "Ledger of Iron and Ash",
+  "author": "Gareth Halvorsen",
+  "description": "When the guild halls of Corvath bind every citizen to an enchanted Brass Ledger that quantifies skill, debt, and martial rank, a disgraced quartermaster learns to audit the System itself—turning clerical minutiae into a quiet revolution.",
+  "cover": "/covers/ledger-of-iron-and-ash.webp",
+  "genres": [
+    "LitRPG",
+    "Progression Fantasy"
+  ],
+  "tags": [
+    "Guild Politics",
+    "Crafting",
+    "System Mechanics",
+    "Underdog",
+    "Strategy"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample work created for Novelhouse platform verification.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": false,
+  "editorialDisclosure": "Development sample original fiction used to test LitRPG formatting, status tables, and listing filters. Excluded from production search indexing.",
+  "contentWarnings": [
+    "Fantasy combat"
+  ],
+  "featured": true,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-10T10:00:00Z",
+  "updatedAt": "2026-11-27T14:30:00Z"
+}

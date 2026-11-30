@@ -1,0 +1,68 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '@config/site';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+---
+
+<BaseLayout
+  title="About"
+  description={`About ${SITE_CONFIG.brandName} — an independent static web novel and classic literature publishing platform.`}
+  canonicalPath="/about/"
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="container-editorial py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-4 pb-5 border-b border-[var(--border)]">
+      <h1 class="font-editorial text-3xl font-semibold text-[var(--text)]">
+        About {SITE_CONFIG.brandName}
+      </h1>
+    </header>
+
+    <div class="mt-6 editorial-prose">
+      <p>
+        {SITE_CONFIG.brandName} is an independent English-language digital library designed for
+        calm, distraction-free serialized reading across desktop and mobile devices.
+      </p>
+
+      <h2>What We Publish</h2>
+      <ul>
+        <li>
+          <strong>Original &amp; AI-Assisted Fiction:</strong> Serialized novels in Fantasy,
+          Progression Fantasy, LitRPG, Isekai, Mystery, Horror, Romance, and Historical Fiction.
+          Every title clearly discloses whether AI tools assisted in drafting or editing.
+        </li>
+        <li>
+          <strong>Public-Domain Classics:</strong> Literary works whose copyright has expired in
+          our target publishing territories, accompanied by original editorial introductions,
+          historical context, character guides, and glossaries.
+        </li>
+        <li>
+          <strong>Licensed Editions:</strong> Works published under explicit commercial
+          redistribution agreements with full author and translator attribution.
+        </li>
+      </ul>
+
+      <h2>Design &amp; Reader Philosophy</h2>
+      <p>
+        Reading should feel like opening a well-typeset paperback, not wrestling with popups or
+        heavy web applications. Every chapter on {SITE_CONFIG.brandName} is delivered as a clean,
+        pre-rendered HTML document with adjustable typography, comfortable line measure, and
+        local browser-only bookmarks and reading history.
+      </p>
+
+      <h2>Business Model</h2>
+      <p>
+        All novels currently published on {SITE_CONFIG.brandName} are free to read without an
+        account. Long-term operations are designed to be supported by restrained, non-intrusive
+        display advertising once advertising accounts and regional consent controls are active.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

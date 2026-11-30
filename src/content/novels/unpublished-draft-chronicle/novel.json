@@ -1,0 +1,32 @@
+{
+  "slug": "unpublished-draft-chronicle",
+  "title": "Unpublished Draft Chronicle",
+  "author": "Editorial Test",
+  "description": "This draft novel exists strictly to verify that novels marked draft: true are excluded from builds, listings, search indexes, RSS, and sitemaps.",
+  "cover": "/covers/unpublished-draft-chronicle.webp",
+  "genres": [
+    "Fantasy"
+  ],
+  "tags": [
+    "Draft Test"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "original",
+  "license": "Internal Draft — Not Published",
+  "attribution": "Internal test fixture.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": false,
+  "editorialDisclosure": "Draft test fixture excluded from production output.",
+  "contentWarnings": [],
+  "featured": true,
+  "draft": true,
+  "demoContent": true,
+  "publishedAt": "2026-10-01T10:00:00Z",
+  "updatedAt": "2026-10-01T10:00:00Z"
+}

@@ -1,0 +1,101 @@
+---
+import { NAV_LINKS, SITE_CONFIG } from '@config/site';
+
+export interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const currentPath = Astro.url.pathname;
+---
+
+<header
+  class:list={[
+    'border-b border-[var(--border)] bg-[var(--bg)]',
+    compact ? 'py-2.5' : 'py-3.5',
+  ]}
+>
+  <div class="container-editorial flex items-center justify-between gap-4">
+    <a
+      href="/"
+      class="font-editorial text-xl font-semibold tracking-tight text-[var(--text)] no-underline hover:text-[var(--accent)]"
+    >
+      {SITE_CONFIG.brandName}
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-5 text-sm">
+      {
+        NAV_LINKS.map((item) => {
+          const isActive =
+            currentPath === item.href || currentPath.startsWith(item.href);
+          return (
+            <a
+              href={item.href}
+              aria-current={isActive ? 'page' : undefined}
+              class:list={[
+                'no-underline py-1 transition-colors',
+                isActive
+                  ? 'text-[var(--accent)] font-medium border-b border-[var(--accent)]'
+                  : 'text-[var(--text-muted)] hover:text-[var(--text)]',
+              ]}
+            >
+              {item.label}
+            </a>
+          );
+        })
+      }
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <button
+        type="button"
+        data-theme-toggle
+        aria-label="Toggle dark mode"
+        title="Toggle light and dark theme"
+        class="btn btn-ghost px-2.5 min-h-[2.25rem] text-xs border border-[var(--border)]"
+      >
+        <span data-theme-label>Dark</span>
+      </button>
+
+      <!-- Mobile menu using native <details> so it works with zero JS -->
+      <details class="relative md:hidden">
+        <summary
+          class="btn btn-ghost px-2.5 min-h-[2.25rem] text-xs border border-[var(--border)] list-none cursor-pointer select-none"
+          aria-label="Open navigation menu"
+        >
+          Menu
+        </summary>
+        <nav
+          aria-label="Mobile navigation"
+          class="absolute right-0 top-full mt-2 w-52 rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] p-2 z-50"
+        >
+          <ul class="flex flex-col gap-0.5 text-sm">
+            {
+              NAV_LINKS.map((item) => {
+                const isActive =
+                  currentPath === item.href || currentPath.startsWith(item.href);
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? 'page' : undefined}
+                      class:list={[
+                        'block px-3 py-2 rounded-[var(--radius-sm)] no-underline',
+                        isActive
+                          ? 'bg-[var(--accent-soft)] text-[var(--accent)] font-medium'
+                          : 'text-[var(--text)] hover:bg-[var(--surface-subtle)]',
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

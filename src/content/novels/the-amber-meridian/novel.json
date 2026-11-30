@@ -1,0 +1,35 @@
+{
+  "slug": "the-amber-meridian",
+  "title": "The Amber Meridian",
+  "author": "Julian Mercer",
+  "description": "Development catalog entry for \"The Amber Meridian\" by Julian Mercer. A science fiction / adventure serial included to verify multi-page static pagination (24 novels per page), taxonomy archives, and Pagefind faceted search.",
+  "cover": "/covers/the-amber-meridian.webp",
+  "genres": [
+    "Science Fiction",
+    "Adventure"
+  ],
+  "tags": [
+    "Airships",
+    "Navigation",
+    "Frontier"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample catalog entry created for Novelhouse pagination and search testing.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": false,
+  "editorialDisclosure": "Development sample catalog entry created to exercise 24-per-page static pagination and category filters. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-12T10:00:00.000Z",
+  "updatedAt": "2026-11-16T12:00:00.000Z"
+}

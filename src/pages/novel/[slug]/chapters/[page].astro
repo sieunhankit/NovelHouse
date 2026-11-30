@@ -1,0 +1,116 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import Pagination from '@components/Pagination.astro';
+import { SITE_CONFIG } from '@config/site';
+import { formatShortDate, getPublishedCatalog, type NovelWithStats } from '@lib/catalog';
+import { buildPaginationUrls, paginateArray } from '@lib/pagination';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const catalog = await getPublishedCatalog();
+  const pageSize = SITE_CONFIG.pagination.chaptersPerArchivePage;
+  const paths = [];
+
+  for (const novel of catalog) {
+    const totalPages = Math.max(1, Math.ceil(novel.chapterCount / pageSize));
+    for (let page = 1; page <= totalPages; page++) {
+      paths.push({
+        params: { slug: novel.data.slug, page: String(page) },
+        props: { novel, pageNumber: page, totalPages },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { novel, pageNumber, totalPages } = Astro.props as {
+  novel: NovelWithStats;
+  pageNumber: number;
+  totalPages: number;
+};
+
+const { data } = novel;
+const pageData = paginateArray(
+  novel.chapters,
+  SITE_CONFIG.pagination.chaptersPerArchivePage,
+  pageNumber,
+);
+
+const pagination = buildPaginationUrls(
+  pageNumber,
+  totalPages,
+  (p) => `/novel/${data.slug}/chapters/${p}/`,
+);
+
+const canonicalPath = `/novel/${data.slug}/chapters/${pageNumber}/`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Novels', href: '/novels/' },
+  { name: data.title, href: `/novel/${data.slug}/` },
+  { name: `Chapters (Page ${pageNumber})`, href: canonicalPath },
+];
+---
+
+<BaseLayout
+  title={`Chapters — ${data.title} (Page ${pageNumber})`}
+  description={`Complete chapter directory for ${data.title} by ${data.author} — page ${pageNumber} of ${totalPages}.`}
+  canonicalPath={canonicalPath}
+  noindex={data.demoContent}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <section class="container-editorial py-6 sm:py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-5 pb-5 border-b border-[var(--border)] flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h1 class="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--text)]">
+          {data.title} &mdash; Chapter Archive
+        </h1>
+        <p class="mt-1 text-sm text-[var(--text-muted)]">
+          By {data.author} &middot; {novel.chapterCount} published{' '}
+          {novel.chapterCount === 1 ? 'chapter' : 'chapters'} &middot; Page {pageNumber} of{' '}
+          {totalPages}
+        </p>
+      </div>
+      <a href={`/novel/${data.slug}/`} class="btn text-xs">
+        &larr; Back to Novel
+      </a>
+    </header>
+
+    {
+      pageData.items.length === 0 ? (
+        <p class="mt-6 text-sm text-[var(--text-muted)]">No chapters published yet.</p>
+      ) : (
+        <div class="mt-6 border-t border-[var(--border)] bg-[var(--surface)]">
+          <ol class="divide-y divide-[var(--border)]">
+            {pageData.items.map((ch) => (
+              <li>
+                <a
+                  href={`/novel/${data.slug}/chapter/${ch.data.chapterNumber}/`}
+                  class="flex items-baseline justify-between gap-4 px-4 py-3 no-underline hover:bg-[var(--surface-subtle)] transition-colors"
+                >
+                  <span class="min-w-0 text-sm text-[var(--text)]">
+                    <span class="inline-block w-16 text-xs text-[var(--text-muted)] font-mono">
+                      Ch. {ch.data.chapterNumber}
+                    </span>
+                    <span class="font-editorial">{ch.data.title}</span>
+                  </span>
+                  <time
+                    datetime={ch.data.publishedAt.toISOString()}
+                    class="shrink-0 text-xs text-[var(--text-muted)]"
+                  >
+                    {formatShortDate(ch.data.publishedAt)}
+                  </time>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )
+    }
+
+    <Pagination pagination={pagination} ariaLabel="Chapter archive pages" />
+  </section>
+</BaseLayout>

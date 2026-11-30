@@ -1,0 +1,202 @@
+---
+import type { NovelWithStats, TaxonomyItem } from '@lib/catalog';
+import type { PaginationWindow } from '@lib/pagination';
+import NovelCard from '@components/NovelCard.astro';
+import Pagination from '@components/Pagination.astro';
+import AdSlot from '@components/AdSlot.astro';
+
+export interface Props {
+  title: string;
+  subtitle?: string;
+  novels: NovelWithStats[];
+  totalCount: number;
+  pagination?: PaginationWindow;
+  genres?: TaxonomyItem[];
+  activeCategory?: 'all' | 'originals' | 'classics' | 'completed' | 'latest' | 'genre' | 'tag';
+  activeSort?: 'updated' | 'added' | 'title';
+  showCategoryNav?: boolean;
+  showSortControls?: boolean;
+  showListingAd?: boolean;
+}
+
+const {
+  title,
+  subtitle,
+  novels,
+  totalCount,
+  pagination,
+  genres = [],
+  activeCategory = 'all',
+  activeSort = 'updated',
+  showCategoryNav = true,
+  showSortControls = true,
+  showListingAd = false,
+} = Astro.props;
+
+const categoryLinks = [
+  { key: 'all', label: 'All Novels', href: '/novels/' },
+  { key: 'originals', label: 'Originals', href: '/originals/' },
+  { key: 'classics', label: 'Classics', href: '/classics/' },
+  { key: 'completed', label: 'Completed', href: '/completed/' },
+  { key: 'latest', label: 'Latest Updates', href: '/latest/' },
+] as const;
+---
+
+<section class="container-editorial py-8">
+  <header class="pb-6 border-b border-[var(--border)]">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <div>
+        <h1 class="font-editorial text-2xl sm:text-3xl font-semibold text-[var(--text)]">
+          {title}
+        </h1>
+        {subtitle && (
+          <p class="mt-1.5 text-sm text-[var(--text-muted)] max-w-2xl">
+            {subtitle}
+          </p>
+        )}
+      </div>
+      <p class="text-xs text-[var(--text-muted)] whitespace-nowrap">
+        {totalCount} {totalCount === 1 ? 'title' : 'titles'}
+      </p>
+    </div>
+
+    {
+      showCategoryNav && (
+        <nav aria-label="Catalog categories" class="mt-4 flex flex-wrap items-center gap-2 text-xs">
+          {categoryLinks.map((link) => (
+            <a
+              href={link.href}
+              aria-current={activeCategory === link.key ? 'page' : undefined}
+              class:list={[
+                'px-2.5 py-1.5 rounded-[var(--radius-sm)] border no-underline transition-colors',
+                activeCategory === link.key
+                  ? 'bg-[var(--accent)] border-[var(--accent)] text-[var(--accent-ink)] font-medium'
+                  : 'bg-[var(--surface)] border-[var(--border)] text-[var(--text-muted)] hover:border-[var(--accent)] hover:text-[var(--text)]',
+              ]}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            href="/genres/"
+            class="px-2.5 py-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]"
+          >
+            Genres
+          </a>
+          <a
+            href="/tags/"
+            class="px-2.5 py-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]"
+          >
+            Tags
+          </a>
+          <a
+            href="/search/"
+            class="px-2.5 py-1.5 rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] text-[var(--text-muted)] no-underline hover:border-[var(--accent)] hover:text-[var(--text)]"
+          >
+            Filter in Search &rarr;
+          </a>
+        </nav>
+      )
+    }
+
+    {
+      genres.length > 0 && (
+        <div class="mt-3 flex flex-wrap items-center gap-1.5 text-xs">
+          <span class="text-[var(--text-muted)] mr-1">Genres:</span>
+          {genres.slice(0, 10).map((g) => (
+            <a href={`/genre/${g.slug}/`} class="meta-pill">
+              {g.name} ({g.count})
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </header>
+
+  <!-- Toolbar: View Toggle & Page Ordering -->
+  <div class="mt-5 mb-6 flex flex-wrap items-center justify-between gap-3 text-xs">
+    <div class="flex flex-wrap items-center gap-2">
+      {
+        showSortControls && (
+          <label class="flex items-center gap-2 text-[var(--text-muted)]">
+            <span>Order page by</span>
+            <select
+              data-catalog-sort
+              class="rounded-[var(--radius-sm)] border border-[var(--border-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-xs text-[var(--text)]"
+            >
+              <option value="updated" selected={activeSort === 'updated'}>Recently updated</option>
+              <option value="added" selected={activeSort === 'added'}>Recently added</option>
+              <option value="title" selected={activeSort === 'title'}>Alphabetical (A–Z)</option>
+            </select>
+          </label>
+        )
+      }
+      {
+        activeCategory === 'all' && (
+          <div class="flex items-center gap-2 text-[var(--text-muted)]">
+            <span aria-hidden="true">|</span>
+            <a href="/novels/" class="no-underline hover:underline">Updated</a>
+            <a href="/novels/recent/" class="no-underline hover:underline">Added</a>
+            <a href="/novels/a-z/" class="no-underline hover:underline">A–Z</a>
+          </div>
+        )
+      }
+    </div>
+
+    <div
+      class="inline-flex items-center rounded-[var(--radius-sm)] border border-[var(--border)] bg-[var(--surface)] p-0.5"
+      role="group"
+      aria-label="Catalog layout view"
+    >
+      <button
+        type="button"
+        data-view-btn="grid"
+        aria-pressed="true"
+        class="px-2.5 py-1 rounded-[var(--radius-sm)] text-xs font-medium cursor-pointer bg-[var(--accent-soft)] text-[var(--accent)]"
+      >
+        Grid
+      </button>
+      <button
+        type="button"
+        data-view-btn="list"
+        aria-pressed="false"
+        class="px-2.5 py-1 rounded-[var(--radius-sm)] text-xs font-medium cursor-pointer text-[var(--text-muted)] hover:text-[var(--text)]"
+      >
+        List
+      </button>
+    </div>
+  </div>
+
+  {
+    novels.length === 0 ? (
+      <div class="border border-[var(--border)] bg-[var(--surface)] p-8 text-center">
+        <p class="font-editorial text-lg text-[var(--text)]">No titles available in this section yet.</p>
+        <p class="mt-1 text-sm text-[var(--text-muted)]">
+          Browse the <a href="/novels/" class="underline">full catalog</a> or try <a href="/search/" class="underline">search</a>.
+        </p>
+      </div>
+    ) : (
+      <div class="catalog-container" data-catalog-container data-view="grid">
+        <div class="catalog-grid" data-catalog-list>
+          {novels.map((novel, idx) => (
+            <div
+              data-sort-title={novel.data.title.toLowerCase()}
+              data-sort-added={novel.data.publishedAt.getTime()}
+              data-sort-updated={novel.effectiveUpdatedAt.getTime()}
+            >
+              <NovelCard novel={novel} eagerImage={idx < 4} />
+            </div>
+          ))}
+        </div>
+      </div>
+    )
+  }
+
+  {showListingAd && <AdSlot placement="listing-mid-grid" />}
+
+  {pagination && <Pagination pagination={pagination} ariaLabel={`${title} pages`} />}
+</section>
+
+<script>
+  import '../lib/client/catalog-view';
+</script>

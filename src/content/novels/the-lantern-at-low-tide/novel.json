@@ -1,0 +1,40 @@
+{
+  "slug": "the-lantern-at-low-tide",
+  "title": "The Lantern at Low Tide",
+  "author": "Clara Osei-Bonsu",
+  "description": "Every autumn equinox, the harbour bell at St. Ives Hollow rings once at dead low water, summoning a fog bank that hides a single brick street from 1884. Archivist Nora Finch has three nights to trace who keeps lighting the third lamp.",
+  "cover": "/covers/the-lantern-at-low-tide.webp",
+  "genres": [
+    "Mystery",
+    "Horror"
+  ],
+  "tags": [
+    "Gothic",
+    "Coastal Town",
+    "Archivist",
+    "Atmospheric",
+    "Completed"
+  ],
+  "language": "en",
+  "status": "completed",
+  "sourceType": "ai-assisted-original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample work created for Novelhouse platform verification.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": true,
+  "editorialDisclosure": "Development sample completed serial created with AI assistance for testing completed-work filters and mystery/horror taxonomy. Excluded from production search indexing.",
+  "contentWarnings": [
+    "Supernatural dread",
+    "Grief"
+  ],
+  "featured": true,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-08-15T10:00:00Z",
+  "updatedAt": "2026-11-20T12:00:00Z"
+}

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getAllGenres, getPublishedCatalog, isOriginalSource } from '@lib/catalog';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const [catalog, genres] = await Promise.all([getPublishedCatalog(), getAllGenres()]);
+const originals = catalog.filter((n) => isOriginalSource(n.data.sourceType));
+const hasDemoOnly = originals.length > 0 && originals.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title="Original Fiction"
+  description={`Original and AI-assisted serialized web novels published on ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/originals/"
+  noindex={hasDemoOnly}
+  structuredData={buildBreadcrumbJsonLd([
+    { name: 'Home', href: '/' },
+    { name: 'Originals', href: '/originals/' },
+  ])}
+>
+  <NovelCatalogView
+    title="Original Fiction"
+    subtitle="Original and AI-assisted serialized fiction reviewed under our editorial policy. Each edition clearly discloses authorship and AI involvement."
+    novels={originals}
+    totalCount={originals.length}
+    genres={genres}
+    activeCategory="originals"
+    showListingAd={true}
+  />
+</BaseLayout>

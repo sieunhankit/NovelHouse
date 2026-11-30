@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE_CONFIG } from '@config/site';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Terms of Use', href: '/terms/' },
+];
+---
+
+<BaseLayout
+  title="Terms of Use"
+  description={`Terms of use governing access to ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/terms/"
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <article class="container-editorial py-8">
+    <Breadcrumbs items={breadcrumbs} />
+
+    <header class="mt-4 pb-5 border-b border-[var(--border)]">
+      <h1 class="font-editorial text-3xl font-semibold text-[var(--text)]">Terms of Use</h1>
+    </header>
+
+    <div class="mt-6 editorial-prose">
+      <h2>1. Acceptance of Terms</h2>
+      <p>
+        By accessing {SITE_CONFIG.brandName}, you agree to these Terms of Use and our{' '}
+        <a href="/privacy/">Privacy Policy</a>.
+      </p>
+
+      <h2>2. Permitted Use</h2>
+      <p>
+        Works published on {SITE_CONFIG.brandName} are provided for personal, non-commercial
+        reading unless an edition explicitly specifies an open license. You agree not to scrape,
+        mirror, or bulk-redistribute copyrighted original or licensed works from this website
+        without written authorization.
+      </p>
+
+      <h2>3. Intellectual Property &amp; Public-Domain Editions</h2>
+      <p>
+        Original novels and editorial companion notes (introductions, historical essays, glossaries,
+        and reading guides) are protected by copyright. Underlying public-domain texts remain free
+        of copyright in the territories stated on each novel&rsquo;s publication notice; readers
+        outside those territories are responsible for verifying local copyright duration before
+        reusing any text.
+      </p>
+
+      <h2>4. Availability &amp; Disclaimers</h2>
+      <p>
+        The website is provided &ldquo;as is&rdquo; without warranties of uninterrupted
+        availability. Local bookmarks and reading progress stored in your browser may be lost if
+        browser site data is cleared.
+      </p>
+
+      <h2>5. Contact</h2>
+      <p>
+        Questions regarding these terms may be sent to{' '}
+        <a href={`mailto:${SITE_CONFIG.contactEmail}`}>{SITE_CONFIG.contactEmail}</a>.
+      </p>
+    </div>
+  </article>
+</BaseLayout>

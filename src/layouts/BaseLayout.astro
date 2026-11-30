@@ -1,0 +1,162 @@
+---
+import '../styles/global.css';
+import { SITE_CONFIG } from '@config/site';
+import { ADS_CONFIG } from '@config/ads';
+import { buildCanonicalUrl, buildWebsiteJsonLd } from '@lib/seo';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+
+export interface Props {
+  title: string;
+  description?: string;
+  canonicalPath?: string;
+  ogType?: 'website' | 'book' | 'article';
+  ogImage?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, unknown> | Array<Record<string, unknown>>;
+  readerMode?: boolean;
+  pagefindIgnore?: boolean;
+}
+
+const {
+  title,
+  description = SITE_CONFIG.description,
+  canonicalPath = Astro.url.pathname,
+  ogType = 'website',
+  ogImage,
+  noindex = false,
+  structuredData,
+  readerMode = false,
+  pagefindIgnore = true,
+} = Astro.props;
+
+const fullTitle =
+  title === SITE_CONFIG.brandName ? title : `${title} — ${SITE_CONFIG.brandName}`;
+const canonicalUrl = buildCanonicalUrl(canonicalPath);
+const shouldNoIndex = noindex || !SITE_CONFIG.allowIndexing;
+const ogImageUrl = ogImage ? buildCanonicalUrl(ogImage) : undefined;
+
+const jsonLdBlocks: Array<Record<string, unknown>> = [buildWebsiteJsonLd()];
+if (structuredData) {
+  if (Array.isArray(structuredData)) {
+    jsonLdBlocks.push(...structuredData);
+  } else {
+    jsonLdBlocks.push(structuredData);
+  }
+}
+
+const adSenseScriptActive =
+  ADS_CONFIG.enabled && /^ca-pub-\d{16}$/.test(ADS_CONFIG.publisherId);
+---
+
+<!doctype html>
+<html lang={SITE_CONFIG.language} data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={`${SITE_CONFIG.brandName} — Latest Chapters`}
+      href="/rss.xml"
+    />
+
+    {shouldNoIndex && <meta name="robots" content="noindex, nofollow" />}
+
+    <!-- Open Graph -->
+    <meta property="og:site_name" content={SITE_CONFIG.brandName} />
+    <meta property="og:locale" content={SITE_CONFIG.locale} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImageUrl && <meta property="og:image" content={ogImageUrl} />}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content={ogImageUrl ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    {ogImageUrl && <meta name="twitter:image" content={ogImageUrl} />}
+
+    <!-- Structured Data -->
+    {
+      jsonLdBlocks.map((block) => (
+        <script is:inline type="application/ld+json" set:html={JSON.stringify(block)} />
+      ))
+    }
+
+    <!-- Early theme + reader preference hydration to prevent flash of unstyled theme -->
+    <script is:inline define:vars={{ isReader: readerMode }}>
+      (function () {
+        try {
+          var root = document.documentElement;
+          var siteTheme = localStorage.getItem('nh_theme');
+          if (!siteTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            siteTheme = 'dark';
+          }
+          var appliedTheme = siteTheme === 'dark' ? 'dark' : 'light';
+          if (isReader) {
+            var rawPrefs = localStorage.getItem('nh_reader_prefs');
+            if (rawPrefs) {
+              var prefs = JSON.parse(rawPrefs);
+              if (prefs.theme === 'light' || prefs.theme === 'dark' || prefs.theme === 'sepia') {
+                appliedTheme = prefs.theme;
+              }
+              if (typeof prefs.fontSize === 'number' && prefs.fontSize >= 15 && prefs.fontSize <= 26) {
+                root.style.setProperty('--reader-size', prefs.fontSize + 'px');
+              }
+              if (typeof prefs.lineHeight === 'number' && prefs.lineHeight >= 1.4 && prefs.lineHeight <= 2.2) {
+                root.style.setProperty('--reader-leading', String(prefs.lineHeight));
+              }
+              if (prefs.fontFamily === 'sans') {
+                root.style.setProperty('--reader-font', 'var(--font-sans)');
+              } else if (prefs.fontFamily === 'humanist') {
+                root.style.setProperty('--reader-font', 'var(--font-humanist)');
+              } else {
+                root.style.setProperty('--reader-font', 'var(--font-serif)');
+              }
+              var widthMap = { narrow: '58ch', comfortable: '68ch', wide: '78ch' };
+              if (prefs.width && widthMap[prefs.width]) {
+                root.style.setProperty('--reader-measure', widthMap[prefs.width]);
+              }
+            }
+          }
+          root.setAttribute('data-theme', appliedTheme);
+        } catch (e) {}
+      })();
+    </script>
+
+    {
+      adSenseScriptActive && (
+        <script
+          is:inline
+          async
+          src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADS_CONFIG.publisherId}`}
+          crossorigin="anonymous"
+        />
+      )
+    }
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <Header compact={readerMode} />
+
+    <main
+      id="main-content"
+      class="flex-1"
+      data-pagefind-ignore={pagefindIgnore ? 'all' : undefined}
+    >
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script>
+      import '../lib/client/theme';
+    </script>
+  </body>
+</html>

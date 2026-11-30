@@ -1,0 +1,35 @@
+{
+  "slug": "spire-of-the-bronze-owl",
+  "title": "Spire of the Bronze Owl",
+  "author": "Linnea Holm",
+  "description": "Development catalog entry for \"Spire of the Bronze Owl\" by Linnea Holm. A progression fantasy / isekai serial included to verify multi-page static pagination (24 novels per page), taxonomy archives, and Pagefind faceted search.",
+  "cover": "/covers/spire-of-the-bronze-owl.webp",
+  "genres": [
+    "Progression Fantasy",
+    "Isekai"
+  ],
+  "tags": [
+    "Academy",
+    "Tower Climb",
+    "Strategy"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "ai-assisted-original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample catalog entry created for Novelhouse pagination and search testing.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": true,
+  "editorialDisclosure": "Development sample catalog entry created to exercise 24-per-page static pagination and category filters. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-15T10:00:00.000Z",
+  "updatedAt": "2026-11-19T12:00:00.000Z"
+}

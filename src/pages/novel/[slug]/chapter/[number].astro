@@ -1,0 +1,401 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import AdSlot from '@components/AdSlot.astro';
+import { ADS_CONFIG, isAdPlacementActive } from '@config/ads';
+import {
+  countWords,
+  estimateReadingMinutes,
+  formatShortDate,
+  getPublishedCatalog,
+  type ChapterEntry,
+  type NovelWithStats,
+} from '@lib/catalog';
+import { buildBreadcrumbJsonLd, buildChapterJsonLd } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const catalog = await getPublishedCatalog();
+  const paths = [];
+
+  for (const novel of catalog) {
+    for (let idx = 0; idx < novel.chapters.length; idx++) {
+      const chapter = novel.chapters[idx]!;
+      const prevChapter = idx > 0 ? novel.chapters[idx - 1]! : null;
+      const nextChapter = idx < novel.chapters.length - 1 ? novel.chapters[idx + 1]! : null;
+
+      // Bound chapter selector options around the current chapter to keep HTML light on 1,000+ chapter novels
+      const windowRadius = 40;
+      const start = Math.max(0, idx - windowRadius);
+      const end = Math.min(novel.chapters.length, idx + windowRadius + 1);
+      const selectorChapters = novel.chapters.slice(start, end).map((c) => ({
+        number: c.data.chapterNumber,
+        title: c.data.title,
+      }));
+
+      paths.push({
+        params: {
+          slug: novel.data.slug,
+          number: String(chapter.data.chapterNumber),
+        },
+        props: {
+          novel,
+          chapter,
+          prevChapter,
+          nextChapter,
+          selectorChapters,
+        },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { novel, chapter, prevChapter, nextChapter, selectorChapters } = Astro.props as {
+  novel: NovelWithStats;
+  chapter: ChapterEntry;
+  prevChapter: ChapterEntry | null;
+  nextChapter: ChapterEntry | null;
+  selectorChapters: Array<{ number: number; title: string }>;
+};
+
+const { Content } = await render(chapter);
+const { data: novelData } = novel;
+const chNum = chapter.data.chapterNumber;
+const wordCount = countWords(chapter.body);
+const readingMinutes = estimateReadingMinutes(wordCount);
+
+const prevUrl = prevChapter
+  ? `/novel/${novelData.slug}/chapter/${prevChapter.data.chapterNumber}/`
+  : '';
+const nextUrl = nextChapter
+  ? `/novel/${novelData.slug}/chapter/${nextChapter.data.chapterNumber}/`
+  : '';
+const archiveUrl = `/novel/${novelData.slug}/chapters/1/`;
+const canonicalPath = `/novel/${novelData.slug}/chapter/${chNum}/`;
+
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: novelData.title, href: `/novel/${novelData.slug}/` },
+  { name: `Chapter ${chNum}`, href: canonicalPath },
+];
+
+const showMidAd =
+  isAdPlacementActive('chapter-mid-break') &&
+  wordCount >= ADS_CONFIG.minChapterWordsForMidBreak;
+---
+
+<BaseLayout
+  title={`Chapter ${chNum}: ${chapter.data.title} — ${novelData.title}`}
+  description={`Read Chapter ${chNum} (${chapter.data.title}) of ${novelData.title} by ${novelData.author}.`}
+  canonicalPath={canonicalPath}
+  ogType="article"
+  ogImage={novelData.cover}
+  noindex={novelData.demoContent}
+  readerMode={true}
+  pagefindIgnore={true}
+  structuredData={[
+    buildBreadcrumbJsonLd(breadcrumbs),
+    buildChapterJsonLd(novel, chapter, wordCount),
+  ]}
+>
+  <!-- Reading Progress Bar -->
+  <div class="reading-progress-track" aria-hidden="true">
+    <div class="reading-progress-bar" data-reading-progress></div>
+  </div>
+
+  <div
+    class="container-editorial py-5 sm:py-8"
+    data-reader-meta
+    data-slug={novelData.slug}
+    data-title={novelData.title}
+    data-author={novelData.author}
+    data-cover={novelData.cover}
+    data-chapter-number={chNum}
+    data-chapter-title={chapter.data.title}
+    data-total-chapters={novel.chapterCount}
+    data-prev-url={prevUrl}
+    data-next-url={nextUrl}
+  >
+    <div class="reader-shell">
+      <!-- Top Breadcrumb + Reader Settings Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[var(--border)]">
+        <Breadcrumbs items={breadcrumbs} />
+
+        <div class="flex items-center gap-2 text-xs">
+          <span
+            class="text-[var(--text-muted)] tabular-nums"
+            data-reading-progress-text
+            aria-label="Reading progress"
+          >
+            0%
+          </span>
+          <button
+            type="button"
+            data-reader-settings-toggle
+            aria-expanded="false"
+            aria-controls="reader-settings-panel"
+            class="btn min-h-[2.1rem] py-1 px-3 text-xs"
+          >
+            Display Settings
+          </button>
+        </div>
+      </div>
+
+      <!-- Collapsible Reader Preferences Panel -->
+      <section
+        id="reader-settings-panel"
+        data-reader-settings-panel
+        aria-label="Reading display preferences"
+        class="hidden mt-4 p-4 border border-[var(--border-strong)] bg-[var(--surface)] rounded-[var(--radius-md)] text-xs"
+      >
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Theme -->
+          <div>
+            <p class="font-medium text-[var(--text-muted)] mb-1.5">Theme</p>
+            <div class="flex items-center gap-1.5" role="group" aria-label="Reading theme">
+              <button type="button" data-pref-theme="light" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Light
+              </button>
+              <button type="button" data-pref-theme="sepia" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Sepia
+              </button>
+              <button type="button" data-pref-theme="dark" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Dark
+              </button>
+            </div>
+          </div>
+
+          <!-- Font Family -->
+          <div>
+            <p class="font-medium text-[var(--text-muted)] mb-1.5">Typeface</p>
+            <div class="flex items-center gap-1.5" role="group" aria-label="Font family">
+              <button type="button" data-pref-font="serif" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Serif
+              </button>
+              <button type="button" data-pref-font="humanist" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Book
+              </button>
+              <button type="button" data-pref-font="sans" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Sans
+              </button>
+            </div>
+          </div>
+
+          <!-- Font Size -->
+          <div>
+            <p class="font-medium text-[var(--text-muted)] mb-1.5">Font Size</p>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-pref-size-dec
+                aria-label="Decrease font size"
+                class="btn min-h-[2rem] min-w-[2.2rem] py-1 px-2 text-xs"
+              >
+                A&minus;
+              </button>
+              <span data-pref-size-value class="w-12 text-center font-mono text-[var(--text)]">
+                19px
+              </span>
+              <button
+                type="button"
+                data-pref-size-inc
+                aria-label="Increase font size"
+                class="btn min-h-[2rem] min-w-[2.2rem] py-1 px-2 text-xs"
+              >
+                A+
+              </button>
+            </div>
+          </div>
+
+          <!-- Line Height -->
+          <div>
+            <p class="font-medium text-[var(--text-muted)] mb-1.5">Line Spacing</p>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                data-pref-lh-dec
+                aria-label="Decrease line spacing"
+                class="btn min-h-[2rem] min-w-[2.2rem] py-1 px-2 text-xs"
+              >
+                &minus;
+              </button>
+              <span data-pref-lh-value class="w-12 text-center font-mono text-[var(--text)]">
+                1.78
+              </span>
+              <button
+                type="button"
+                data-pref-lh-inc
+                aria-label="Increase line spacing"
+                class="btn min-h-[2rem] min-w-[2.2rem] py-1 px-2 text-xs"
+              >
+                +
+              </button>
+            </div>
+          </div>
+
+          <!-- Reading Width -->
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border)]">
+            <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Reading column width">
+              <span class="font-medium text-[var(--text-muted)] mr-1">Width:</span>
+              <button type="button" data-pref-width="narrow" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Narrow
+              </button>
+              <button type="button" data-pref-width="comfortable" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Standard
+              </button>
+              <button type="button" data-pref-width="wide" class="btn min-h-[2rem] py-1 px-2.5 text-xs">
+                Wide
+              </button>
+            </div>
+            <button
+              type="button"
+              data-pref-reset
+              class="text-xs text-[var(--text-muted)] underline hover:text-[var(--text)] cursor-pointer"
+            >
+              Reset defaults
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chapter Heading -->
+      <header class="mt-8 pb-6 border-b border-[var(--border)] text-center sm:text-left">
+        <p class="text-xs uppercase tracking-wider text-[var(--accent)]">
+          <a href={`/novel/${novelData.slug}/`} class="no-underline hover:underline">
+            {novelData.title}
+          </a>
+        </p>
+        <h1 class="mt-2 font-editorial text-2xl sm:text-3xl font-semibold text-[var(--text)] leading-snug">
+          Chapter {chNum}: {chapter.data.title}
+        </h1>
+        <p class="mt-2 text-xs text-[var(--text-muted)] flex flex-wrap items-center justify-center sm:justify-start gap-x-2.5 gap-y-1">
+          <span>By {novelData.author}</span>
+          <span aria-hidden="true">&middot;</span>
+          <time datetime={chapter.data.publishedAt.toISOString()}>
+            {formatShortDate(chapter.data.publishedAt)}
+          </time>
+          <span aria-hidden="true">&middot;</span>
+          <span>{wordCount.toLocaleString('en-US')} words ({readingMinutes} min read)</span>
+        </p>
+      </header>
+
+      <!-- Top Chapter Navigation (Standard anchor links, zero prefetch) -->
+      <nav
+        aria-label="Chapter navigation (top)"
+        class="mt-5 grid grid-cols-2 sm:grid-cols-[auto_1fr_auto] items-center gap-2.5 text-xs"
+      >
+        {
+          prevUrl ? (
+            <a href={prevUrl} rel="prev" class="btn justify-center">
+              &larr; Previous
+            </a>
+          ) : (
+            <span aria-disabled="true" class="btn justify-center opacity-40 pointer-events-none select-none">
+              &larr; Previous
+            </span>
+          )
+        }
+
+        <div class="col-span-2 sm:col-span-1 order-3 sm:order-2 flex items-center gap-2">
+          <label for="chapter-select-top" class="sr-only">Jump to chapter</label>
+          <select
+            id="chapter-select-top"
+            data-chapter-select
+            class="w-full min-h-[2.5rem] rounded-[var(--radius-md)] border border-[var(--border-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--text)]"
+          >
+            {
+              selectorChapters.map((item) => (
+                <option
+                  value={`/novel/${novelData.slug}/chapter/${item.number}/`}
+                  selected={item.number === chNum}
+                >
+                  Ch. {item.number}: {item.title}
+                </option>
+              ))
+            }
+          </select>
+          <a href={archiveUrl} class="btn shrink-0 px-3 text-xs" title="Full chapter archive">
+            Index
+          </a>
+        </div>
+
+        {
+          nextUrl ? (
+            <a href={nextUrl} rel="next" class="btn btn-primary justify-center order-2 sm:order-3">
+              Next &rarr;
+            </a>
+          ) : (
+            <span
+              aria-disabled="true"
+              class="btn justify-center order-2 sm:order-3 opacity-40 pointer-events-none select-none"
+            >
+              End of Series
+            </span>
+          )
+        }
+      </nav>
+
+      <!-- Main Chapter Reading Prose -->
+      <article class="mt-10 reader-prose" data-chapter-article>
+        <Content />
+      </article>
+
+      {showMidAd && <AdSlot placement="chapter-mid-break" />}
+
+      <!-- End of Chapter Ornament & Bottom Navigation -->
+      <div class="mt-12 pt-8 border-t border-[var(--border)]">
+        <nav
+          aria-label="Chapter navigation (bottom)"
+          class="grid grid-cols-2 sm:grid-cols-[auto_1fr_auto] items-center gap-2.5 text-sm"
+        >
+          {
+            prevUrl ? (
+              <a href={prevUrl} rel="prev" class="btn justify-center">
+                &larr; Previous Chapter
+              </a>
+            ) : (
+              <a href={`/novel/${novelData.slug}/`} class="btn justify-center">
+                &larr; Novel Page
+              </a>
+            )
+          }
+
+          <div class="col-span-2 sm:col-span-1 order-3 sm:order-2 flex items-center justify-center gap-2">
+            <a href={archiveUrl} class="btn text-xs">
+              Chapter Archive ({novel.chapterCount})
+            </a>
+            <a href={`/novel/${novelData.slug}/`} class="btn text-xs">
+              Novel Details
+            </a>
+          </div>
+
+          {
+            nextUrl ? (
+              <a href={nextUrl} rel="next" class="btn btn-primary justify-center order-2 sm:order-3">
+                Next Chapter &rarr;
+              </a>
+            ) : (
+              <a href={`/novel/${novelData.slug}/`} class="btn justify-center order-2 sm:order-3">
+                Back to Novel
+              </a>
+            )
+          }
+        </nav>
+
+        <p class="mt-4 text-center text-xs text-[var(--text-muted)]">
+          Keyboard shortcut: press <kbd class="px-1.5 py-0.5 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)]">&larr;</kbd> or{' '}
+          <kbd class="px-1.5 py-0.5 border border-[var(--border)] rounded-[var(--radius-sm)] bg-[var(--surface)]">&rarr;</kbd> to move between chapters.
+        </p>
+      </div>
+
+      <!-- Optional Post-Chapter Ad Placement (positioned well below chapter navigation to avoid accidental clicks) -->
+      <AdSlot placement="chapter-after-content" class="mt-12" />
+    </div>
+  </div>
+
+  <script>
+    import '../../../../lib/client/reader';
+  </script>
+</BaseLayout>

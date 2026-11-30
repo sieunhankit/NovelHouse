@@ -1,0 +1,35 @@
+{
+  "slug": "ironbound-ferryman",
+  "title": "The Ironbound Ferryman",
+  "author": "Tomasz Zielinski",
+  "description": "Development catalog entry for \"The Ironbound Ferryman\" by Tomasz Zielinski. A progression fantasy / fantasy serial included to verify multi-page static pagination (24 novels per page), taxonomy archives, and Pagefind faceted search.",
+  "cover": "/covers/ironbound-ferryman.webp",
+  "genres": [
+    "Progression Fantasy",
+    "Fantasy"
+  ],
+  "tags": [
+    "River",
+    "Runes",
+    "Martial Arts"
+  ],
+  "language": "en",
+  "status": "ongoing",
+  "sourceType": "ai-assisted-original",
+  "license": "Development Sample — All Rights Reserved (Demo Placeholder)",
+  "attribution": "Development sample catalog entry created for Novelhouse pagination and search testing.",
+  "rightsTerritories": [
+    "US",
+    "EU",
+    "UK"
+  ],
+  "rightsVerificationStatus": "verified",
+  "aiAssisted": true,
+  "editorialDisclosure": "Development sample catalog entry created to exercise 24-per-page static pagination and category filters. Excluded from production search indexing.",
+  "contentWarnings": [],
+  "featured": false,
+  "draft": false,
+  "demoContent": true,
+  "publishedAt": "2026-09-07T10:00:00.000Z",
+  "updatedAt": "2026-11-11T12:00:00.000Z"
+}

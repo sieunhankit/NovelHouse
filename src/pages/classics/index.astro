@@ -1,0 +1,30 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getPublishedCatalog } from '@lib/catalog';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+const catalog = await getPublishedCatalog();
+const classics = catalog.filter((n) => n.data.sourceType === 'public-domain');
+const hasDemoOnly = classics.length > 0 && classics.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title="Classic Literature"
+  description={`Public-domain classic literature editions with editorial introductions, historical context, and glossaries on ${SITE_CONFIG.brandName}.`}
+  canonicalPath="/classics/"
+  noindex={hasDemoOnly}
+  structuredData={buildBreadcrumbJsonLd([
+    { name: 'Home', href: '/' },
+    { name: 'Classics', href: '/classics/' },
+  ])}
+>
+  <NovelCatalogView
+    title="Classic Literature"
+    subtitle="Public-domain works verified for target publication territories, presented with clean typography and original editorial companion notes."
+    novels={classics}
+    totalCount={classics.length}
+    activeCategory="classics"
+  />
+</BaseLayout>

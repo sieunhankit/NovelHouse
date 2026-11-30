@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import NovelCatalogView from '@components/NovelCatalogView.astro';
+import { SITE_CONFIG } from '@config/site';
+import { getAllGenres, type TaxonomyItem } from '@lib/catalog';
+import { buildPaginationUrls, paginateArray } from '@lib/pagination';
+import { buildBreadcrumbJsonLd } from '@lib/seo';
+
+export async function getStaticPaths() {
+  const genres = await getAllGenres();
+  const pageSize = SITE_CONFIG.pagination.novelsPerPage;
+  const paths = [];
+
+  for (const genre of genres) {
+    const totalPages = Math.max(1, Math.ceil(genre.novels.length / pageSize));
+    for (let page = 1; page <= totalPages; page++) {
+      paths.push({
+        params: { slug: genre.slug, page: String(page) },
+        props: { genre, pageNumber: page, totalPages },
+      });
+    }
+  }
+
+  return paths;
+}
+
+const { genre, pageNumber, totalPages } = Astro.props as {
+  genre: TaxonomyItem;
+  pageNumber: number;
+  totalPages: number;
+};
+
+const allGenres = await getAllGenres();
+const pageData = paginateArray(genre.novels, SITE_CONFIG.pagination.novelsPerPage, pageNumber);
+
+const pagination = buildPaginationUrls(pageNumber, totalPages, (p) =>
+  p === 1 ? `/genre/${genre.slug}/` : `/genre/${genre.slug}/page/${p}/`,
+);
+
+const canonicalPath =
+  pageNumber === 1 ? `/genre/${genre.slug}/` : `/genre/${genre.slug}/page/${pageNumber}/`;
+const breadcrumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'Genres', href: '/genres/' },
+  { name: genre.name, href: `/genre/${genre.slug}/` },
+  ...(pageNumber > 1 ? [{ name: `Page ${pageNumber}`, href: canonicalPath }] : []),
+];
+const hasDemoOnly = genre.novels.length > 0 && genre.novels.every((n) => n.data.demoContent);
+---
+
+<BaseLayout
+  title={
+    pageNumber === 1 ? `${genre.name} Novels` : `${genre.name} Novels — Page ${pageNumber}`
+  }
+  description={`Page ${pageNumber} of ${totalPages} for ${genre.name} novels on ${SITE_CONFIG.brandName}.`}
+  canonicalPath={canonicalPath}
+  noindex={hasDemoOnly || pageNumber === 1}
+  structuredData={buildBreadcrumbJsonLd(breadcrumbs)}
+>
+  <NovelCatalogView
+    title={pageNumber === 1 ? `${genre.name} Novels` : `${genre.name} Novels — Page ${pageNumber}`}
+    subtitle={`Page ${pageNumber} of ${totalPages} in ${genre.name}.`}
+    novels={pageData.items}
+    totalCount={pageData.totalItems}
+    pagination={pagination}
+    genres={allGenres}
+    activeCategory="genre"
+  />
+</BaseLayout>
